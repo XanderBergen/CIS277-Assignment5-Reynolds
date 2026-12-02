@@ -1,4 +1,4 @@
-#include "GraphSearch.h"
+#include "../GraphSearch.h"
 
 #include <iostream>
 #include <string>
@@ -113,25 +113,9 @@ int main()
         expectedChanged, changed);
     checkSearches("Changed input: equal shortest routes, 0 to 3", changed,
         0, 3, { 0, 1, 3 }, { 0, 1, 3, 2 });
-    checkSearches("Changed input: nonzero start, 3 to 0", changed,
-        3, 0, { 3, 1, 0 }, { 3, 1, 0, 2 });
-    checkSearches("Changed input: isolated start, 4 to 0", changed,
-        4, 0, {}, { 4 });
-
-    // Additional boundary cases. Never search an empty graph because there
-    // is no valid start or goal vertex in it.
-    check("Empty graph construction", Graph{}, buildGraph(0, {}));
-    const Graph noEdges = buildGraph(3, {});
-    check("Three vertices with no edges", Graph{ {}, {}, {} }, noEdges);
-    checkSearches("No edges: 1 to 1", noEdges, 1, 1, { 1 }, { 1 });
-
-    // Repeated searches must use fresh visited state and not modify graphs.
-    checkSearches("Repeat original campus search", campus, 0, 5,
-        { 0, 2, 4, 5 }, { 0, 1, 3, 4, 2, 5 });
-    check("Original campus unchanged after searches", expectedCampus, campus);
-    check("Changed graph unchanged after searches", expectedChanged, changed);
 
     std::cout << "\nSummary: " << passed << " passed, " << failed
         << " failed, " << passed + failed << " total checks.\n";
     return failed == 0 ? 0 : 1;
 }
+

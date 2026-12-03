@@ -364,3 +364,7 @@ FodyWeavers.xsd
 /CIS277-Assignment5-Reynolds.vcxproj.filters
 /CIS277-Assignment5-Reynolds.vcxproj
 /CIS277-Assignment5-Reynolds.slnx
+/campus_search.exe
+/public_tests.exe
+/student_tests.exe
+/validate.py

@@ -1,4 +1,4 @@
-#include "../GraphSearch.h"
+#include "GraphSearch.h"
 
 #include <iostream>
 #include <string>
@@ -53,13 +53,33 @@ namespace
         std::cout << '\n';
     }
 
+    // A route with n vertices uses n - 1 walkways.
+    // An empty path means the goal is unreachable, not zero walkways.
+    void printWalkwayCount(const std::vector<Vertex>& path)
+    {
+        if (path.empty())
+        {
+            std::cout << "N/A (goal unreachable)";
+        }
+        else
+        {
+            std::cout << path.size() - 1;
+        }
+    }
+
     void checkSearches(const std::string& name, const Graph& graph,
         Vertex start, Vertex goal,
         const std::vector<Vertex>& expectedPath,
         const std::vector<Vertex>& expectedOrder)
     {
-        check(name + " - BFS", expectedPath,
-            shortestPathBFS(graph, start, goal));
+        const std::vector<Vertex> actualPath = shortestPathBFS(graph, start, goal);
+        check(name + " - BFS", expectedPath, actualPath);
+        std::cout << "  Expected walkways: ";
+        printWalkwayCount(expectedPath);
+        std::cout << "\n  Actual walkways:   ";
+        printWalkwayCount(actualPath);
+        std::cout << '\n';
+
         check(name + " - DFS", expectedOrder,
             depthFirstOrder(graph, start));
     }
@@ -118,4 +138,3 @@ int main()
         << " failed, " << passed + failed << " total checks.\n";
     return failed == 0 ? 0 : 1;
 }
-
